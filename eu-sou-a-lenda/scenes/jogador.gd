@@ -1,22 +1,15 @@
 extends CharacterBody2D
 
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
-@export var velocidade = 200
+@export var velocidade = 250.0
+@export var aceleracao = 1500.0
+@export var atrito = 1300.0
 
 func _physics_process(delta: float) -> void:
-	velocity.x = 0;
-	velocity.y = 0;
+	var direcao = Input.get_vector("esquerda", "direita", "cima", "baixo")
 	
-	if (Input.is_action_pressed("baixo")):
-		velocity.y = velocidade
-	if (Input.is_action_pressed("cima")):
-		velocity.y = -velocidade
-	if (Input.is_action_pressed("direita")):
-		velocity.x = velocidade
-	if (Input.is_action_pressed("esquerda")):
-		velocity.x = -velocidade
+	if direcao != Vector2.ZERO:
+		velocity = velocity.move_toward(direcao*velocidade, aceleracao*delta)
+	else:
+		velocity = velocity.move_toward(Vector2.ZERO, atrito * delta)
 
 	move_and_slide()
