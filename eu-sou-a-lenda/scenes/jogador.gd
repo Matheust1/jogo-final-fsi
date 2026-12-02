@@ -15,9 +15,10 @@ func _physics_process(delta: float) -> void:
 		var angulo = direcao.angle()
 		var fatia = roundi(angulo/(TAU/8))
 		ultimoIndice = wrapi(fatia, 0, 8)
+		
+		sprite.play("andando_" + str(ultimoIndice))
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, atrito * delta)
-		
-	sprite.play("parado_" + str(ultimoIndice))
+		sprite.play("parado_" + str(ultimoIndice))
 
 	move_and_slide()
