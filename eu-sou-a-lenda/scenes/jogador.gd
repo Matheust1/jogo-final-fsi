@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-@export var velocidade = 250.0
+@onready var sprite = $AnimatedSprite2D
+var ultimoIndice = 2
+
+@export var velocidade = 100.0
 @export var aceleracao = 1500.0
 @export var atrito = 1300.0
 
@@ -9,7 +12,12 @@ func _physics_process(delta: float) -> void:
 	
 	if direcao != Vector2.ZERO:
 		velocity = velocity.move_toward(direcao*velocidade, aceleracao*delta)
+		var angulo = direcao.angle()
+		var fatia = roundi(angulo/(TAU/8))
+		ultimoIndice = wrapi(fatia, 0, 8)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, atrito * delta)
+		
+	sprite.play("parado_" + str(ultimoIndice))
 
 	move_and_slide()
