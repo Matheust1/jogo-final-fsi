@@ -5,8 +5,8 @@ extends CharacterBody2D
 var ultimoIndice = 2
 var atirando = false
 
-@export var velocidadeAndar = 100.0
-@export var velocidadeCorrida = 150.0
+@export var velocidadeAndar = 80.0
+@export var velocidadeCorrida = 130.0
 @export var aceleracao = 1500.0
 @export var atrito = 1300.0
 
@@ -44,6 +44,5 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
-	print("fim do tiro")
 	if sprite.animation.begins_with("atirandoParado_"):
 		atirando = false
