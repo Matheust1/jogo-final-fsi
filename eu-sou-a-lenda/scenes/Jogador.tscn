@@ -2814,8 +2814,12 @@ shape = SubResource("RectangleShape2D_bbt5r")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1582101227]
 zoom = Vector2(2, 2)
+limit_left = -4608
+limit_top = -2304
+limit_right = 4608
+limit_bottom = 2304
 position_smoothing_enabled = true
-position_smoothing_speed = 3.0
+position_smoothing_speed = 8.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849987197]
 sprite_frames = SubResource("SpriteFrames_bbt5r")
