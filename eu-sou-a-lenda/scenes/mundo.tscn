@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://yrdtexcs8a5t" path="res://assets/tileset_mundo.tres" id="1_a2ps7"]
 [ext_resource type="PackedScene" uid="uid://f221ibeiw8qg" path="res://scenes/Jogador.tscn" id="1_wqn8j"]
+[ext_resource type="AudioStream" uid="uid://pevbr567svea" path="res://audios/Old Cemitery Lp.wav" id="3_0vka0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bsub"]
 size = Vector2(9216, 64)
@@ -42,3 +43,9 @@ shape = SubResource("RectangleShape2D_pdlnu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesDoMapa" unique_id=1761393473]
 position = Vector2(-4640, 0)
 shape = SubResource("RectangleShape2D_ytog4")
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1725684299]
+stream = ExtResource("3_0vka0")
+volume_db = -5.0
+autoplay = true
+bus = &"Música"
