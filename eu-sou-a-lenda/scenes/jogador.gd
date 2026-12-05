@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
 @onready var sprite = $AnimatedSprite2D
+@onready var tiro = $tiro
+@onready var andarGrama = $andarGrama
+@onready var timerPasso = $TimerPasso
 
 var ultimoIndice = 2
 var atirando = false
@@ -9,10 +12,13 @@ var atirando = false
 @export var velocidadeCorrida = 130.0
 @export var aceleracao = 1500.0
 @export var atrito = 1300.0
+@export var intervaloAndar = 0.63
+@export var intervaloCorrida = 0.45
 
 func _physics_process(delta: float) -> void:
 	if atirando:
 		velocity = Vector2.ZERO
+		timerPasso.stop()
 		return
 	
 	var direcao = Input.get_vector("esquerda", "direita", "cima", "baixo")
@@ -20,6 +26,7 @@ func _physics_process(delta: float) -> void:
 	if direcao != Vector2.ZERO:
 		if (Input.is_action_pressed("correr")):
 			velocity = velocity.move_toward(direcao*velocidadeCorrida, aceleracao*delta)
+			timerPasso.wait_time = intervaloCorrida
 			var angulo = direcao.angle()
 			var fatia = roundi(angulo/(TAU/8))
 			ultimoIndice = wrapi(fatia, 0, 8)
@@ -28,21 +35,32 @@ func _physics_process(delta: float) -> void:
 		
 		else:
 			velocity = velocity.move_toward(direcao*velocidadeAndar, aceleracao*delta)
+			timerPasso.wait_time = intervaloAndar
 			var angulo = direcao.angle()
 			var fatia = roundi(angulo/(TAU/8))
 			ultimoIndice = wrapi(fatia, 0, 8)
 		
 			sprite.play("andando_" + str(ultimoIndice))
+		
+		if timerPasso.is_stopped():
+			timerPasso.start()
+			andarGrama.play()
 	else:
+		timerPasso.stop()
 		velocity = velocity.move_toward(Vector2.ZERO, atrito * delta)
 		sprite.play("parado_" + str(ultimoIndice))
 		
 		if (Input.is_action_just_pressed("atirar")):
 			atirando = true
 			sprite.play("atirandoParado_" + str(ultimoIndice))
+			tiro.play()
 
 	move_and_slide()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation.begins_with("atirandoParado_"):
 		atirando = false
+
+
+func _on_timer_passo_timeout() -> void:
+	andarGrama.play()

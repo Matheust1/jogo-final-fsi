@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2tpx5h4dfha8"
+path="res://.godot/imported/556 Single MP3.mp3-eefe1024dcc566b56077d1d2e388b3e2.mp3str"
+
+[deps]
+
+source_file="res://audios/556 Single MP3.mp3"
+dest_files=["res://.godot/imported/556 Single MP3.mp3-eefe1024dcc566b56077d1d2e388b3e2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

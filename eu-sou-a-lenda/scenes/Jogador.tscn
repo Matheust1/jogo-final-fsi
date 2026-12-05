@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://byi8i2lfla2a7" path="res://assets/FREE Character HD Survivor W Bike/Walk.png" id="2_nwk4c"]
 [ext_resource type="Texture2D" uid="uid://borq4i2q0d6uy" path="res://assets/FREE Character HD Survivor W Bike/Attack1.png" id="3_gsue0"]
 [ext_resource type="Texture2D" uid="uid://bal3gincpko81" path="res://assets/FREE Character HD Survivor W Bike/Run.png" id="3_y1s0w"]
+[ext_resource type="AudioStream" uid="uid://d2tpx5h4dfha8" path="res://audios/556 Single MP3.mp3" id="6_na75m"]
+[ext_resource type="AudioStream" uid="uid://ckkocwxvvn6gp" path="res://audios/Grass 1.wav" id="7_i72pa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbt5r"]
 size = Vector2(2.6666667, 7.5)
@@ -2826,4 +2828,16 @@ sprite_frames = SubResource("SpriteFrames_bbt5r")
 animation = &"atirandoParado_7"
 autoplay = "parado_2"
 
+[node name="tiro" type="AudioStreamPlayer2D" parent="." unique_id=1646410249]
+stream = ExtResource("6_na75m")
+bus = &"Efeitos"
+
+[node name="andarGrama" type="AudioStreamPlayer2D" parent="." unique_id=541336109]
+stream = ExtResource("7_i72pa")
+bus = &"EfeitosAmbiente"
+
+[node name="TimerPasso" type="Timer" parent="." unique_id=1560062618]
+wait_time = 0.4
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="TimerPasso" to="." method="_on_timer_passo_timeout"]
