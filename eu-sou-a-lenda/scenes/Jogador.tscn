@@ -2807,6 +2807,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=219917302 groups=["jogador"]]
+motion_mode = 1
 script = ExtResource("1_bttoc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1297049697]

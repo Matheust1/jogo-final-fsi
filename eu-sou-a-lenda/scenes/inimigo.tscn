@@ -531,6 +531,7 @@ size = Vector2(18, 45)
 
 [node name="Inimigo" type="CharacterBody2D" unique_id=1531897537]
 collision_layer = 4
+motion_mode = 1
 script = ExtResource("1_21tsg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=589367092]
