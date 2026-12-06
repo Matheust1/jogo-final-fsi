@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bgc4hh4m230l0"]
+
+[ext_resource type="Script" uid="uid://dkcmsg67td4si" path="res://scripts/projetil.gd" id="1_ri8ot"]
+[ext_resource type="Texture2D" uid="uid://1vde17357vvm" path="res://assets/Title Bullets Ammo Pixel Art Pack (8).png" id="2_qdcue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbt5r"]
+size = Vector2(30, 10)
+
+[node name="Projetil" type="Area2D" unique_id=1029339692]
+scale = Vector2(0.1, 0.1)
+collision_layer = 0
+collision_mask = 9
+script = ExtResource("1_ri8ot")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1987808575]
+texture = ExtResource("2_qdcue")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814221565]
+shape = SubResource("RectangleShape2D_bbt5r")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://f221ibeiw8qg"]
 
-[ext_resource type="Script" uid="uid://d2rb5t32ynfrv" path="res://scenes/jogador.gd" id="1_bttoc"]
+[ext_resource type="Script" uid="uid://d2rb5t32ynfrv" path="res://scripts/jogador.gd" id="1_bttoc"]
 [ext_resource type="Texture2D" uid="uid://b53140lngklhc" path="res://assets/FREE Character HD Survivor W Bike/Idle.png" id="2_bttoc"]
 [ext_resource type="Texture2D" uid="uid://byi8i2lfla2a7" path="res://assets/FREE Character HD Survivor W Bike/Walk.png" id="2_nwk4c"]
 [ext_resource type="Texture2D" uid="uid://borq4i2q0d6uy" path="res://assets/FREE Character HD Survivor W Bike/Attack1.png" id="3_gsue0"]
@@ -2807,6 +2807,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=219917302 groups=["jogador"]]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_bttoc")
 

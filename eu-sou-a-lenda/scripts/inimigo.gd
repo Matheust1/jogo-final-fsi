@@ -37,7 +37,7 @@ func _physics_process(_delta: float) -> void:
 	
 	move_and_slide()
 
-func receberDano() -> void:
+func tomarDano() -> void:
 	vida -= 1
 	if vida <= 0:
 		queue_free()

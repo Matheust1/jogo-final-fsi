@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4uls2t13up65"]
 
-[ext_resource type="Script" uid="uid://bry85klmjlj6a" path="res://scenes/inimigo.gd" id="1_21tsg"]
+[ext_resource type="Script" uid="uid://bry85klmjlj6a" path="res://scripts/inimigo.gd" id="1_21tsg"]
 [ext_resource type="Texture2D" uid="uid://coytisr6w61s0" path="res://assets/TopDown_RockBoss_EBrosAssets/walk/BossEnemy_walk.png" id="1_61lki"]
 [ext_resource type="Texture2D" uid="uid://davhplxl2e85p" path="res://assets/TopDown_RockBoss_EBrosAssets/idle/BossEnemy_idle.png" id="1_pt50e"]
 
