@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://pevbr567svea" path="res://audios/Old Cemitery Lp.wav" id="3_0vka0"]
 [ext_resource type="PackedScene" uid="uid://c4uls2t13up65" path="res://scenes/inimigo.tscn" id="4_yi5ae"]
 [ext_resource type="Script" uid="uid://ctwdcgcbfyd36" path="res://scenes/spawner.gd" id="5_vwj67"]
+[ext_resource type="PackedScene" uid="uid://b7g1qg331e5ig" path="res://scenes/predio_1.tscn" id="6_jaeu2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bsub"]
 size = Vector2(9216, 64)
@@ -62,5 +63,8 @@ script = ExtResource("5_vwj67")
 [node name="Timer" type="Timer" parent="Spawner" unique_id=973534101]
 wait_time = 7.5
 autostart = true
+
+[node name="Predio1" parent="." unique_id=663076786 instance=ExtResource("6_jaeu2")]
+position = Vector2(0, -123)
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
