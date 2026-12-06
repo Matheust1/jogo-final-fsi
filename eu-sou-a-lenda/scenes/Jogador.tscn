@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://ckkocwxvvn6gp" path="res://audios/Grass 1.wav" id="7_i72pa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbt5r"]
-size = Vector2(2.6666667, 7.5)
+size = Vector2(2.8333335, 1.1666667)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_82hlk"]
 atlas = ExtResource("2_nwk4c")
@@ -2812,11 +2812,12 @@ motion_mode = 1
 script = ExtResource("1_bttoc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1297049697]
-position = Vector2(0, 3.5)
+position = Vector2(-1.4999998, -25.5)
 scale = Vector2(6, 6)
 shape = SubResource("RectangleShape2D_bbt5r")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1582101227]
+position = Vector2(-2, -44)
 zoom = Vector2(2, 2)
 limit_left = -4608
 limit_top = -2304
@@ -2826,8 +2827,9 @@ position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849987197]
+position = Vector2(-2, -45)
 sprite_frames = SubResource("SpriteFrames_bbt5r")
-animation = &"atirandoParado_7"
+animation = &"parado_7"
 autoplay = "parado_2"
 
 [node name="tiro" type="AudioStreamPlayer2D" parent="." unique_id=1646410249]

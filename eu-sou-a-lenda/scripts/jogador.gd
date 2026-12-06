@@ -11,7 +11,7 @@ var ultimoIndice = 2
 var atirando = false
 
 @export var distanciaTiro = 20.0
-@export var alturaTiro = -9.5
+@export var alturaTiro = -55.5
 
 @export var velocidadeAndar = 80.0
 @export var velocidadeCorrida = 130.0

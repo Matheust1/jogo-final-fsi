@@ -7,15 +7,17 @@
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=206458673]
+position = Vector2(0.40000153, -48)
 texture = ExtResource("1_ohg1b")
 region_enabled = true
 region_rect = Rect2(640, 384, 128, 96)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1615933696]
-position = Vector2(0, -51)
+position = Vector2(0.40000153, -99)
 texture = ExtResource("2_1aoo1")
 region_enabled = true
 region_rect = Rect2(144, 112, 144, 72)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=995805124]
+position = Vector2(0.40000153, -48)
 polygon = PackedVector2Array(0, 48, 64, 16, 0, -14, -64, 16)
