@@ -1,0 +1,43 @@
+extends CharacterBody2D
+
+@onready var sprite = $AnimatedSprite2D
+
+var jogador = null
+var ultimoIndice = 1
+var vida = 2
+
+@export var velocidade = 40.0
+@export var distanciaVisao = 200.0
+@export var distanciaParada = 25.0
+
+func _ready() -> void:
+	jogador = get_tree().get_first_node_in_group("jogador")
+
+func _physics_process(_delta: float) -> void:
+	if not is_instance_valid(jogador):
+		return
+	
+	var paraJogador = jogador.global_position - global_position
+	var distancia = paraJogador.length()
+	
+	if distancia <= distanciaVisao:
+		var angulo = paraJogador.angle()
+		var fatia = roundi(angulo / (TAU / 4))
+		ultimoIndice = wrapi(fatia, 0, 4)
+		
+		if distancia > distanciaParada:
+			velocity = paraJogador.normalized() * velocidade
+			sprite.play("andando_" + str(ultimoIndice))
+		else:
+			velocity = Vector2.ZERO
+			sprite.play("parado_" + str(ultimoIndice))
+	else:
+		velocity = Vector2.ZERO
+		sprite.play("parado_" + str(ultimoIndice))
+	
+	move_and_slide()
+
+func receberDano() -> void:
+	vida -= 1
+	if vida <= 0:
+		queue_free()

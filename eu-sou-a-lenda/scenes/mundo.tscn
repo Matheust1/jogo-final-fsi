@@ -3,6 +3,7 @@
 [ext_resource type="TileSet" uid="uid://yrdtexcs8a5t" path="res://assets/tileset_mundo.tres" id="1_a2ps7"]
 [ext_resource type="PackedScene" uid="uid://f221ibeiw8qg" path="res://scenes/Jogador.tscn" id="1_wqn8j"]
 [ext_resource type="AudioStream" uid="uid://pevbr567svea" path="res://audios/Old Cemitery Lp.wav" id="3_0vka0"]
+[ext_resource type="PackedScene" uid="uid://c4uls2t13up65" path="res://scenes/inimigo.tscn" id="4_yi5ae"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8bsub"]
 size = Vector2(9216, 64)
@@ -49,3 +50,6 @@ stream = ExtResource("3_0vka0")
 volume_db = -5.0
 autoplay = true
 bus = &"Música"
+
+[node name="Inimigo" parent="." unique_id=1531897537 instance=ExtResource("4_yi5ae")]
+position = Vector2(443, -116)
