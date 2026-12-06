@@ -6,12 +6,12 @@ extends CharacterBody2D
 
 var jogador = null
 var ultimoIndice = 1
-var vida = 2
+var vida = 4
 var morto = false
 var tweenDano = null
 
 @export var velocidade = 40.0
-@export var distanciaVisao = 200.0
+@export var distanciaVisao = 300.0
 @export var distanciaParada = 25.0
 
 func _ready() -> void:
