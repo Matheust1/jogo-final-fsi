@@ -68,6 +68,63 @@ wait_time = 7.5
 autostart = true
 
 [node name="Predio1" parent="." unique_id=663076786 instance=ExtResource("6_jaeu2")]
-position = Vector2(0, -123)
+position = Vector2(1, -143)
+
+[node name="Predio2" parent="." unique_id=542332066 instance=ExtResource("6_jaeu2")]
+position = Vector2(314, -214)
+
+[node name="Predio3" parent="." unique_id=1049904175 instance=ExtResource("6_jaeu2")]
+position = Vector2(74, -390)
+
+[node name="Predio4" parent="." unique_id=471530440 instance=ExtResource("6_jaeu2")]
+position = Vector2(-298, -376)
+
+[node name="Predio5" parent="." unique_id=717880612 instance=ExtResource("6_jaeu2")]
+position = Vector2(-423, 379)
+
+[node name="Predio6" parent="." unique_id=516005711 instance=ExtResource("6_jaeu2")]
+position = Vector2(-110, 308)
+
+[node name="Predio7" parent="." unique_id=1055083652 instance=ExtResource("6_jaeu2")]
+position = Vector2(-350, 132)
+
+[node name="Predio8" parent="." unique_id=1576206297 instance=ExtResource("6_jaeu2")]
+position = Vector2(-722, 146)
+
+[node name="Predio9" parent="." unique_id=2049472633 instance=ExtResource("6_jaeu2")]
+position = Vector2(676, 502)
+
+[node name="Predio10" parent="." unique_id=1898001201 instance=ExtResource("6_jaeu2")]
+position = Vector2(989, 431)
+
+[node name="Predio11" parent="." unique_id=1345076702 instance=ExtResource("6_jaeu2")]
+position = Vector2(749, 255)
+
+[node name="Predio12" parent="." unique_id=1166021956 instance=ExtResource("6_jaeu2")]
+position = Vector2(377, 269)
+
+[node name="Predio13" parent="." unique_id=364876885 instance=ExtResource("6_jaeu2")]
+position = Vector2(1086, -115)
+
+[node name="Predio14" parent="." unique_id=82205498 instance=ExtResource("6_jaeu2")]
+position = Vector2(1399, -186)
+
+[node name="Predio15" parent="." unique_id=1154613613 instance=ExtResource("6_jaeu2")]
+position = Vector2(1159, -362)
+
+[node name="Predio16" parent="." unique_id=1197105350 instance=ExtResource("6_jaeu2")]
+position = Vector2(787, -348)
+
+[node name="Predio17" parent="." unique_id=286725303 instance=ExtResource("6_jaeu2")]
+position = Vector2(-946, -291)
+
+[node name="Predio18" parent="." unique_id=988237584 instance=ExtResource("6_jaeu2")]
+position = Vector2(-633, -362)
+
+[node name="Predio19" parent="." unique_id=1195030304 instance=ExtResource("6_jaeu2")]
+position = Vector2(-873, -538)
+
+[node name="Predio20" parent="." unique_id=283731126 instance=ExtResource("6_jaeu2")]
+position = Vector2(-1245, -524)
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]

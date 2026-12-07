@@ -553,3 +553,7 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1919733674]
 position = Vector2(-1, 2.375)
 shape = SubResource("RectangleShape2D_qvrw2")
+
+[node name="TimerDano" type="Timer" parent="." unique_id=266148528]
+
+[connection signal="timeout" from="TimerDano" to="." method="_on_timer_dano_timeout"]
