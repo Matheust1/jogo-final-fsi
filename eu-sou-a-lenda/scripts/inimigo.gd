@@ -11,11 +11,14 @@ var ultimoIndice = 1
 var vida = 4
 var morto = false
 var tweenDano = null
+var atacando = false
 
+
+@export var distanciaAtaque = 70.0
 @export var velocidade = 40.0
 @export var distanciaVisao = 300.0
 @export var distanciaParada = 25.0
-@export var danoContato = 10
+@export var danoContato = 25
 @export var intervaloDano = 1.0
 
 func _ready() -> void:
@@ -23,7 +26,7 @@ func _ready() -> void:
 	timerDano.wait_time = intervaloDano
 
 func _physics_process(_delta: float) -> void:
-	if morto:
+	if morto or atacando:
 		return
 
 	if not is_instance_valid(jogador):
@@ -32,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	var paraJogador = jogador.global_position - global_position
 	var distancia = paraJogador.length()
 
-	if distancia <= distanciaParada:
+	if distancia <= distanciaAtaque:
 		if timerDano.is_stopped():
 			timerDano.start()
 	else:
@@ -56,16 +59,26 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func _on_timer_dano_timeout() -> void:
-	if morto or not is_instance_valid(jogador):
+	if morto or atacando or not is_instance_valid(jogador):
 		return
 
-	if global_position.distance_to(jogador.global_position) <= distanciaParada:
+	var paraJogador = jogador.global_position - global_position
+	var distancia = paraJogador.length()
+
+	if distancia <= distanciaAtaque:
+		var angulo = paraJogador.angle()
+		var fatia = roundi(angulo / (TAU / 4))
+		ultimoIndice = wrapi(fatia, 0, 4)
+
+		atacando = true
+		velocity = Vector2.ZERO
+		sprite.play("stomp_" + str(ultimoIndice))
 		jogador.receberDano(danoContato)
 
 func tomarDano() -> void:
 	if morto:
 		return
-
+	
 	vida -= 1
 
 	if vida <= 0:
@@ -99,3 +112,11 @@ func morrer() -> void:
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if sprite.animation.begins_with("stomp_"):
+		atacando = false
+
+	elif sprite.animation.begins_with("morte_"):
+		queue_free()

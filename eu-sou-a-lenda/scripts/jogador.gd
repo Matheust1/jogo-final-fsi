@@ -16,14 +16,16 @@ var imortal = 0.0
 var morto = false
 var tweenDano = null
 
+var recebendoDano = false
+
 @export var distanciaTiro = 20.0
 @export var alturaTiro = -55.5
 
 @export var vidaMax = 100
-@export var tempoImortal = 1.0
+@export var tempoImortal = 3.0
 
-@export var velocidadeAndar = 80.0
-@export var velocidadeCorrida = 130.0
+@export var velocidadeAndar = 35.0
+@export var velocidadeCorrida = 85.0
 @export var aceleracao = 1500.0
 @export var atrito = 1300.0
 @export var intervaloAndar = 0.63
@@ -31,6 +33,7 @@ var tweenDano = null
 
 func _ready() -> void:
 	vida = vidaMax
+	atualizarVida()
 
 func _physics_process(delta: float) -> void:
 	if morto:
@@ -38,6 +41,9 @@ func _physics_process(delta: float) -> void:
 
 	if imortal > 0:
 		imortal = maxf(0, imortal - delta)
+		
+	if recebendoDano:
+		return
 
 	if atirando:
 		velocity = Vector2.ZERO
@@ -94,27 +100,35 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if sprite.animation.begins_with("atirandoParado_"):
 		atirando = false
 
+	elif sprite.animation.begins_with("dano_"):
+		recebendoDano = false
+		sprite.play("parado_" + str(ultimoIndice))
+
 func _on_timer_passo_timeout() -> void:
 	andarGrama.play()
 
 func receberDano(dano: int) -> void:
-	if morto or imortal > 0:
+	if morto or imortal > 0 or recebendoDano:
 		return
 
 	vida -= dano
 	imortal = tempoImortal
+	atualizarVida()
+
+	velocity = Vector2.ZERO
+	timerPasso.stop()
 
 	if vida <= 0:
 		vida = 0
 		morto = true
-		velocity = Vector2.ZERO
-		timerPasso.stop()
-		sprite.stop()
+		sprite.play("morte_" + str(ultimoIndice))
+
+		await get_tree().create_timer(1.0).timeout
+		get_tree().change_scene_to_file("res://scenes/game_over.tscn")
 		return
 
-	if tweenDano and tweenDano.is_valid():
-		tweenDano.kill()
+	recebendoDano = true
+	sprite.play("dano_" + str(ultimoIndice))
 
-	sprite.modulate = Color(1, 0.3, 0.3)
-	tweenDano = create_tween()
-	tweenDano.tween_property(sprite, "modulate", Color.WHITE, 0.15)
+func atualizarVida() -> void:
+	get_tree().call_group("interface", "atualizarVida", vida, vidaMax)

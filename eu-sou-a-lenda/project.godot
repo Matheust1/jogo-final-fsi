@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="EU SOU A LENDA"
-run/main_scene="uid://co32u8s4caaua"
+run/main_scene="uid://0odi5mxlt68r"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

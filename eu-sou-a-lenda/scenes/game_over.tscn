@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c1bj3sglp5npb"]
+
+[ext_resource type="Script" uid="uid://diy6sahawbv68" path="res://scenes/game_over.gd" id="1_xeevv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yqeox"]
+font_size = 120
+
+[node name="GameOver" type="Control" unique_id=1020447949]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xeevv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=237625840]
+layout_mode = 0
+offset_right = 1174.0
+offset_bottom = 670.0
+color = Color(0.022616731, 0.022616731, 0.022616731, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=322544500]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1569132183]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=805806478]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_yqeox")
+horizontal_alignment = 1
+
+[node name="TentarNovamente" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1404176776]
+layout_mode = 2
+text = "TENTAR NOVAMENTE"
+
+[node name="MenuPrincipal" type="Button" parent="CenterContainer/VBoxContainer" unique_id=229994986]
+layout_mode = 2
+text = "MENU PRINCIPAL"

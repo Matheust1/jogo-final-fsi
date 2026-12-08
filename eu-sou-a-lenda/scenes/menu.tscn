@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://0odi5mxlt68r"]
+
+[ext_resource type="Script" uid="uid://dl77boxg4qajn" path="res://scripts/menu.gd" id="1_yqeox"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xeevv"]
+font_size = 120
+
+[node name="Menu" type="Control" unique_id=798099892]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 376.0
+offset_top = 166.0
+offset_right = 416.0
+offset_bottom = 206.0
+script = ExtResource("1_yqeox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=642821450]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -9.65
+anchor_top = -4.25
+anchor_right = 19.3
+anchor_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1621594, 0.1621594, 0.1621594, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=912005040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+offset_top = -165.0
+offset_right = 737.0
+offset_bottom = 446.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=307227143]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1849955873]
+layout_mode = 2
+text = "DECAY"
+label_settings = SubResource("LabelSettings_xeevv")
+horizontal_alignment = 1
+
+[node name="Jogar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2068024106]
+layout_mode = 2
+text = "JOGAR"
+
+[node name="Sair" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1868726702]
+layout_mode = 2
+text = "SAIR"
